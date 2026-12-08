@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="Meet Waffler — the AI that clicks with everyone. Your friendly AI companion, powered by Irish Tech Connect.">
+  <title>Waffler — The AI That Clicks With Everyone</title>
+  <link rel="icon" type="image/jpeg" href="{{ url_for('static', filename='images/waffler-badge.jpg') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v='20261104-4') }}">
+  <script src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+  <script src="{{ url_for('static', filename='js/chat.js', v='20261104-4') }}" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="sidebar-scrim" id="sidebar-scrim"></div>
+    <aside class="sidebar" id="sidebar" aria-label="Conversation sidebar">
+      <div class="brand">
+        <div class="brand-mark"><img src="{{ url_for('static', filename='images/waffler-badge.jpg') }}" alt="Waffler badge"></div>
+        <div class="brand-copy">
+          <div class="brand-name">WAFFLER</div>
+          <div class="brand-subtitle">THE AI THAT CLICKS</div>
+        </div>
+        <button class="icon-button sidebar-close" id="sidebar-close" type="button" aria-label="Close navigation">×</button>
+      </div>
+
+      <button class="new-chat" id="new-chat" type="button">
+        <span class="new-chat-icon" aria-hidden="true">＋</span>
+        <span>New conversation</span>
+        <span class="new-chat-shortcut">NEW</span>
+      </button>
+
+      <div class="sidebar-section-label">YOUR WORKSPACE</div>
+      <div class="conversation-list" id="conversation-list" aria-label="Your conversations">
+        <div class="empty-list">Your conversations will appear here.</div>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-status">
+          <span class="status-dot"></span>
+          <span class="status-copy">
+            <strong>WAFFLER ONLINE</strong>
+            <small>The AI that clicks with everyone</small>
+          </span>
+        </div>
+        <div class="sidebar-tagline">POWERED BY IRISH TECH CONNECT ☘</div>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button mobile-menu" id="mobile-menu" type="button" aria-label="Open navigation">☰</button>
+          <div>
+            <div class="topbar-kicker">WAFFLER.CLICK</div>
+            <div class="topbar-title">WAFFLER AI WORKSPACE</div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="topbar-status"><span class="status-dot"></span> SYSTEM OPERATIONAL</span>
+          <span class="topbar-divider"></span>
+          <span class="topbar-version">PRIVATE BETA</span>
+        </div>
+      </header>
+
+      <section class="chat-area" id="chat-area">
+        <div class="welcome" id="welcome">
+          <div class="welcome-logo-wrap"><img class="welcome-logo" src="{{ url_for('static', filename='images/waffler-badge.jpg') }}" alt="Waffler AI robot badge"></div>
+          <div class="eyebrow"><span></span> YOUR NEW AI COMPANION</div>
+          <h1 id="welcome-greeting">Well, hello there!<br><span>I'm Waffler.</span></h1>
+          <p class="welcome-tagline">The AI that clicks with everyone.</p>
+          <p class="welcome-description" id="welcome-message">Got a question, an idea or a problem to solve? I'm all ears. Let's have a chat and see what we can make happen!</p>
+          <div class="suggestion-grid">
+            <button class="suggestion" type="button" data-prompt="I'd like to explore artificial intelligence. Where should we start?"><span class="suggestion-icon icon-green">✧</span><span><strong>Explore AI</strong><small>Discover what's possible.</small></span><span class="suggestion-arrow">↗</span></button>
+            <button class="suggestion" type="button" data-prompt="Help me understand cyber security and how to stay safe online."><span class="suggestion-icon icon-cyan">⌘</span><span><strong>Cyber security</strong><small>Understand and stay secure.</small></span><span class="suggestion-arrow">↗</span></button>
+            <button class="suggestion" type="button" data-prompt="I've got an idea for a project. Help me plan and build it."><span class="suggestion-icon icon-green">◈</span><span><strong>Build something</strong><small>Turn an idea into a real project.</small></span><span class="suggestion-arrow">↗</span></button>
+            <button class="suggestion" type="button" data-prompt="Teach me something interesting today. Pick a useful topic and let's learn."><span class="suggestion-icon icon-cyan">✦</span><span><strong>Learn something</strong><small>Let's figure it out together.</small></span><span class="suggestion-arrow">↗</span></button>
+          </div>
+          <div class="welcome-footnote"><span class="tiny-spark">☘</span> GO ON THEN. WHAT ARE WE CHATTING ABOUT?</div>
+          <div class="welcome-powered">Powered by Irish Tech Connect</div>
+        </div>
+
+        <div class="messages" id="messages" aria-live="polite" aria-relevant="additions"></div>
+      </section>
+
+      <section class="composer-wrap" aria-label="Message composer">
+        <form class="composer" id="chat-form">
+          <div class="model-control">
+            <label for="model-select">MODEL</label>
+            <select id="model-select" aria-label="Choose AI model">
+              <option value="openrouter/free">Model — Waffler</option>
+            </select>
+            <span id="model-status" class="model-status">Connecting to model catalogue…</span>
+          </div>
+          <textarea id="message-input" rows="1" maxlength="4000" placeholder="Ask Waffler anything..." aria-label="Your message"></textarea>
+          <div class="composer-actions">
+            <span class="composer-hint">↵ Send <span>·</span> Shift + ↵ New line</span>
+            <button type="submit" id="send-button" aria-label="Send message"><span>↑</span></button>
+          </div>
+        </form>
+        <div class="composer-note">The AI that clicks with everyone. · Powered by Irish Tech Connect ☘</div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
