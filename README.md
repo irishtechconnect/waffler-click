@@ -1,5 +1,11 @@
 # Waffler.Click ☘️
 
+<p align="center">
+  <a href="https://waffler.click">
+    <img src="https://waffler.click/static/images/waffler-badge.jpg" alt="Waffler — The AI that clicks with everyone" width="320">
+  </a>
+</p>
+
 **The AI that clicks with everyone.**
 
 Waffler is a conversational AI web application created by **Irish Tech Connect**. It combines a Flask application, a responsive chat interface, server-side conversation persistence, guest-session access, and a provider-backed inference gateway.
@@ -29,14 +35,14 @@ This initial public-source baseline is taken from the Waffler Clean v3 productio
 ```text
 app/                       Flask backend and frontend assets
 assets/brand/               Waffler brand and social-preview artwork
-deploy/cpanel/               cPanel/Passenger deployment script
- docs/                       Deployment and architecture notes
- tests/                      Smoke tests
- passenger_wsgi.py            cPanel Passenger adapter
- wsgi.py                      WSGI application entry point
- run.py                       Local development entry point
- requirements.txt               Python dependencies
- .env.example                  Configuration template (no real secrets)
+deploy/cpanel/              cPanel/Passenger deployment script
+docs/                       Deployment and architecture notes
+tests/                      Smoke tests
+passenger_wsgi.py            cPanel Passenger adapter
+wsgi.py                      WSGI application entry point
+run.py                       Local development entry point
+requirements.txt              Python dependencies
+.env.example                 Configuration template (no real secrets)
 ```
 
 ## Requirements
@@ -54,6 +60,7 @@ deploy/cpanel/               cPanel/Passenger deployment script
    ```bash
    python -m pip install -r requirements.txt
    ```
+
 3. Create a local database and copy `.env.example` to `.env`. Populate the values for your own environment. The application reads configuration from environment variables; this repository intentionally does not include a `.env` loader or production secrets.
 4. Export the variables in your shell (or configure them in your development environment).
 5. Start the development server:
@@ -61,6 +68,7 @@ deploy/cpanel/               cPanel/Passenger deployment script
    ```bash
    python run.py
    ```
+
 6. Visit `http://127.0.0.1:5000` and check `http://127.0.0.1:5000/api/health`.
 
 The Flask development server is for local development only. Use a production WSGI server for deployment.
